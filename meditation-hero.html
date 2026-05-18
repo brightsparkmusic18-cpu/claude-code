@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serenova — Find Your Stillness</title>
+
+  <!-- Google Fonts: Lora (headings) + Raleway (body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Lora', 'Georgia', 'serif'],
+            body: ['Raleway', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary:   '#0891B2',
+            secondary: '#22D3EE',
+            cta:       '#059669',
+            'cta-hover':'#047857',
+            bg:        '#ECFEFF',
+            'text-main':'#164E63',
+            'text-muted':'#155E75',
+          },
+          animation: {
+            'float-slow': 'floatSlow 8s ease-in-out infinite',
+            'float-med':  'floatMed 6s ease-in-out infinite',
+            'fade-up':    'fadeUp 0.9s ease-out forwards',
+            'fade-up-delay': 'fadeUp 0.9s ease-out 0.25s forwards',
+            'fade-up-delay2': 'fadeUp 0.9s ease-out 0.5s forwards',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%':      { transform: 'translateY(-18px) scale(1.03)' },
+            },
+            floatMed: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%':      { transform: 'translateY(-12px)' },
+            },
+            fadeUp: {
+              from: { opacity: '0', transform: 'translateY(24px)' },
+              to:   { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ── Base typography ── */
+    body {
+      font-family: 'Raleway', system-ui, sans-serif;
+      background-color: #ECFEFF;
+      color: #164E63;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* ── Ambient orb gradient shapes ── */
+    .orb {
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* ── Breath ring animation ── */
+    .breath-ring {
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1);   opacity: 0.6; }
+      50%       { transform: scale(1.12); opacity: 1;   }
+    }
+
+    /* ── Respect prefers-reduced-motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ── Initial state for fade-up elements ── */
+    .animate-fade-up,
+    .animate-fade-up-delay,
+    .animate-fade-up-delay2 {
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen overflow-x-hidden">
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <header class="fixed top-4 left-4 right-4 z-50 flex items-center justify-between
+                 bg-white/70 backdrop-blur-md border border-white/60
+                 rounded-2xl px-5 py-3 shadow-sm max-w-6xl mx-auto">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 cursor-pointer" aria-label="Serenova home">
+      <!-- Lotus icon (SVG) -->
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="14" cy="14" r="14" fill="#ECFEFF"/>
+        <path d="M14 21C14 21 8 17.5 8 12.5C8 10 10 8.5 12 9C12.9 9.3 13.6 9.9 14 10.7C14.4 9.9 15.1 9.3 16 9C18 8.5 20 10 20 12.5C20 17.5 14 21 14 21Z" fill="#0891B2"/>
+        <path d="M14 21C14 21 9 16 9.5 11.5C10 8 11.5 7 13 7.5C13.6 7.7 14 8.2 14 8.2" stroke="#22D3EE" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M14 21C14 21 19 16 18.5 11.5C18 8 16.5 7 15 7.5C14.4 7.7 14 8.2 14 8.2" stroke="#22D3EE" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <circle cx="14" cy="14.5" r="2" fill="#22D3EE" opacity="0.9"/>
+      </svg>
+      <span class="font-heading text-lg font-semibold text-text-main tracking-wide">Serenova</span>
+    </a>
+
+    <!-- Nav links (desktop) -->
+    <nav class="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+      <a href="#" class="font-body text-sm font-500 text-text-muted hover:text-primary transition-colors duration-200 cursor-pointer">Features</a>
+      <a href="#" class="font-body text-sm font-500 text-text-muted hover:text-primary transition-colors duration-200 cursor-pointer">Science</a>
+      <a href="#" class="font-body text-sm font-500 text-text-muted hover:text-primary transition-colors duration-200 cursor-pointer">Pricing</a>
+    </nav>
+
+    <!-- CTA -->
+    <a href="#download"
+       class="bg-cta hover:bg-cta-hover text-white font-body text-sm font-600 tracking-wide
+              px-5 py-2.5 rounded-xl cursor-pointer transition-colors duration-200
+              focus:outline-none focus:ring-2 focus:ring-cta focus:ring-offset-2">
+      Get the App
+    </a>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════════ -->
+  <main>
+    <section
+      aria-label="Hero"
+      class="relative min-h-screen flex items-center justify-center px-4 md:px-6 lg:px-8 pt-28 pb-20 overflow-hidden"
+    >
+
+      <!-- ── Ambient background orbs ── -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <!-- Top-left large orb -->
+        <div class="orb absolute -top-32 -left-32 w-[480px] h-[480px] bg-secondary/30 animate-float-slow"></div>
+        <!-- Bottom-right orb -->
+        <div class="orb absolute -bottom-24 -right-24 w-[400px] h-[400px] bg-primary/20 animate-float-med" style="animation-delay: -3s;"></div>
+        <!-- Centre subtle orb -->
+        <div class="orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary/10"></div>
+      </div>
+
+      <!-- ── Hero content grid ── -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Left: Text content -->
+        <div class="text-center lg:text-left">
+
+          <!-- Eyebrow tag -->
+          <div class="animate-fade-up inline-flex items-center gap-2 bg-primary/10 border border-primary/20
+                      text-primary font-body text-xs font-600 tracking-widest uppercase
+                      px-4 py-2 rounded-full mb-6">
+            <!-- Sparkle SVG icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.09 6.26L20 10l-5.91 1.74L12 18l-2.09-6.26L4 10l5.91-1.74L12 2z"/>
+            </svg>
+            Science-backed mindfulness
+          </div>
+
+          <!-- Headline -->
+          <h1 class="animate-fade-up-delay font-heading text-4xl md:text-5xl lg:text-6xl font-700 leading-tight text-text-main mb-6">
+            Find stillness<br />
+            <em class="not-italic text-primary">within</em> the noise.
+          </h1>
+
+          <!-- Sub-headline -->
+          <p class="animate-fade-up-delay2 font-body text-lg md:text-xl font-300 text-text-muted leading-relaxed mb-10 max-w-lg mx-auto lg:mx-0">
+            Guided meditations, breathwork &amp; sleep stories — crafted by neuroscientists
+            to help you pause, reset, and flourish.
+          </p>
+
+          <!-- CTA buttons -->
+          <div class="animate-fade-up-delay2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" id="download">
+
+            <!-- App Store -->
+            <a href="#"
+               class="inline-flex items-center gap-3 bg-text-main hover:bg-primary text-white
+                      font-body font-500 text-sm px-6 py-3.5 rounded-2xl cursor-pointer
+                      transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-text-main focus:ring-offset-2"
+               aria-label="Download on the App Store">
+              <!-- Apple icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              <div class="text-left leading-tight">
+                <div class="text-[10px] font-300 opacity-80">Download on the</div>
+                <div class="text-base font-600">App Store</div>
+              </div>
+            </a>
+
+            <!-- Google Play -->
+            <a href="#"
+               class="inline-flex items-center gap-3 bg-white/80 hover:bg-white border border-primary/20 hover:border-primary/50
+                      text-text-main font-body font-500 text-sm px-6 py-3.5 rounded-2xl cursor-pointer
+                      transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+               aria-label="Get it on Google Play">
+              <!-- Play Store icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.18 23.76a2.5 2.5 0 0 1-.68-1.76V2a2.5 2.5 0 0 1 .68-1.76l.09-.08L13.44 12l-10.17 10.17-.09-.09-.09.08z" fill="#EA4335"/>
+                <path d="M17.36 15.93l-3.28-3.28-1.05 1.05L16.5 17l.86-.86-.09-.09.09-.12z" fill="#FBBC04"/>
+                <path d="M3.27.24C3.75-.11 4.36-.08 4.9.25l10.21 5.9-3.28 3.28L3.27.24z" fill="#4285F4"/>
+                <path d="M14.68 17.61L4.9 23.75c-.54.33-1.15.36-1.63.01l8.56-8.43 2.85 2.28z" fill="#34A853"/>
+              </svg>
+              <div class="text-left leading-tight">
+                <div class="text-[10px] font-300 opacity-70">Get it on</div>
+                <div class="text-base font-600">Google Play</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Social proof -->
+          <div class="animate-fade-up-delay2 mt-8 flex items-center gap-4 justify-center lg:justify-start">
+            <!-- Avatar stack -->
+            <div class="flex -space-x-2.5" aria-hidden="true">
+              <div class="w-9 h-9 rounded-full bg-secondary border-2 border-bg flex items-center justify-center text-white text-xs font-600">A</div>
+              <div class="w-9 h-9 rounded-full bg-primary border-2 border-bg flex items-center justify-center text-white text-xs font-600">M</div>
+              <div class="w-9 h-9 rounded-full bg-cta border-2 border-bg flex items-center justify-center text-white text-xs font-600">J</div>
+              <div class="w-9 h-9 rounded-full bg-text-main border-2 border-bg flex items-center justify-center text-white text-xs font-600">+</div>
+            </div>
+            <div>
+              <!-- Star rating -->
+              <div class="flex gap-0.5 mb-0.5" aria-label="Rated 4.9 out of 5 stars">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="font-body text-xs text-text-muted"><strong class="font-600 text-text-main">4.9</strong> from 42,000+ reviews</p>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Right: Visual — breathing orb device mockup -->
+        <div class="flex items-center justify-center" aria-hidden="true">
+
+          <!-- Outer glow ring -->
+          <div class="relative flex items-center justify-center w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
+
+            <!-- Pulse rings -->
+            <div class="absolute inset-0 rounded-full border-2 border-secondary/30 breath-ring"></div>
+            <div class="absolute inset-4 rounded-full border border-secondary/20 breath-ring" style="animation-delay: -1s;"></div>
+            <div class="absolute inset-8 rounded-full border border-primary/20 breath-ring" style="animation-delay: -2s;"></div>
+
+            <!-- Phone-shaped card -->
+            <div class="relative z-10 w-52 h-[340px] md:w-56 md:h-[360px] bg-white/80 backdrop-blur-md
+                        rounded-[2.5rem] border border-white shadow-2xl shadow-primary/20
+                        flex flex-col items-center justify-center gap-5 p-6 animate-float-slow">
+
+              <!-- Status bar -->
+              <div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-1.5 bg-text-main/10 rounded-full"></div>
+
+              <!-- Orb -->
+              <div class="w-28 h-28 rounded-full bg-gradient-to-br from-secondary to-primary
+                          flex items-center justify-center shadow-lg shadow-primary/30">
+                <!-- Leaf/lotus centre -->
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 36C22 36 10 29 10 20C10 15 14 12 18 13C19.8 13.6 21 15 22 16.5C23 15 24.2 13.6 26 13C30 12 34 15 34 20C34 29 22 36 22 36Z" fill="white" opacity="0.9"/>
+                  <circle cx="22" cy="22" r="3.5" fill="white"/>
+                </svg>
+              </div>
+
+              <!-- Breathe label -->
+              <div class="text-center">
+                <p class="font-heading text-lg font-500 text-text-main">Breathe</p>
+                <p class="font-body text-xs text-text-muted mt-1">4 · 7 · 8 Technique</p>
+              </div>
+
+              <!-- Mini progress bar -->
+              <div class="w-full bg-bg rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-secondary to-primary h-1.5 rounded-full w-2/3
+                            transition-all duration-300"></div>
+              </div>
+              <p class="font-body text-[10px] text-text-muted tracking-widest uppercase">Session 3 of 5</p>
+
+              <!-- Bottom bar -->
+              <div class="absolute bottom-4 w-16 h-1 bg-text-main/20 rounded-full"></div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <!-- ── Scroll indicator ── -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float-med" aria-hidden="true">
+        <p class="font-body text-xs text-text-muted/60 tracking-widest uppercase">Scroll</p>
+        <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="14" height="18" rx="7" stroke="#155E75" stroke-width="1.5" stroke-opacity="0.4"/>
+          <circle cx="8" cy="7" r="2" fill="#0891B2" opacity="0.6">
+            <animate attributeName="cy" values="6;12;6" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0.15;0.6" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+
+    </section>
+  </main>
+
+
+  <!-- ══════════════════════════════════════════
+       JS — fade-up on load
+  ══════════════════════════════════════════ -->
+  <script>
+    // Apply fade-up animation classes after DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.animate-fade-up').forEach(el => {
+        el.style.animation = 'fadeUp 0.9s ease-out forwards';
+      });
+      document.querySelectorAll('.animate-fade-up-delay').forEach(el => {
+        el.style.animation = 'fadeUp 0.9s ease-out 0.2s forwards';
+      });
+      document.querySelectorAll('.animate-fade-up-delay2').forEach(el => {
+        el.style.animation = 'fadeUp 0.9s ease-out 0.45s forwards';
+      });
+    });
+  </script>
+
+</body>
+</html>
